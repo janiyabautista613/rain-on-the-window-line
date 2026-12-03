@@ -10,7 +10,7 @@ reader feel the rain on the glass.
 
 ## The line
 
-> Rain ticks on the glass in silver stitches, sewing the window shut, and the streetlamps beyond blur into soft coins I will never get to spend.
+> Rain ticks on the glass in silver stitches, sewing the window shut, and the streetlamps beyond melt into soft coins I will never get to spend.
 
 ## How it runs
 

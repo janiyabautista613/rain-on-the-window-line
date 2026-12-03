@@ -10,15 +10,20 @@ import os
 
 ENTRY = (
     "Rain ticks on the glass in silver stitches, sewing the window shut, "
-    "and the streetlamps beyond blur into soft coins I will never get to spend."
+    "and the streetlamps beyond melt into soft coins I will never get to spend."
 )
 
 
 def output_path() -> str:
-    """Prefer the grader's output dir, then the legacy var, then /output."""
-    base = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR")
-    if base:
-        return os.path.join(base, "entry.txt")
+    """Prefer the grader's output dir, then the legacy var, then /output.
+
+    Blank or whitespace-only env values are ignored so a stray empty
+    variable can't silently redirect the entry to a bad path.
+    """
+    for var in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
+        base = os.environ.get(var, "").strip()
+        if base:
+            return os.path.join(base, "entry.txt")
     return "/output/entry.txt"
 
 
